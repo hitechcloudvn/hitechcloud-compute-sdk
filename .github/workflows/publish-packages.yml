@@ -390,7 +390,8 @@ jobs:
         run: |
           cd "$(dirname "${{ matrix.gemspec }}")"
           # GitHub Packages links a gem to its repository through metadata["github_repo"] (set here, in CI only)
-          ruby -e 'spec = Gem::Specification.load(ARGV[0]) or abort("cannot load #{ARGV[0]}")
+          ruby -e 'require "rubygems/package"
+                   spec = Gem::Specification.load(ARGV[0]) or abort("cannot load #{ARGV[0]}")
                    spec.metadata["github_repo"] ||= "ssh://github.com/#{ENV.fetch("GITHUB_REPOSITORY")}"
                    file = Gem::Package.build(spec)
                    File.rename(file, File.join(ENV.fetch("GITHUB_WORKSPACE"), "out.gem"))
