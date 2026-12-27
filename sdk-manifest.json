@@ -1,0 +1,1425 @@
+{
+  "key": "compute",
+  "title": "HiTechCloud Compute",
+  "summary_en": "Manage HiTechCloud cloud servers, VDS, private cloud, OpenClaw and Hermes Agent servers through the User API: list services per product, power actions, VMs, templates, backups and reinstall.",
+  "summary_vi": "Quản lý Cloud Server, Cloud VDS, private cloud, máy chủ OpenClaw và Hermes Agent của HiTechCloud qua User API: lọc dịch vụ theo sản phẩm, bật/tắt, máy ảo, template, sao lưu, cài lại.",
+  "products": [
+    "/cloud-hermes-agent",
+    "/cloud-instances",
+    "/cloud-server-2026",
+    "/cloud-server-amd-epyc",
+    "/cloud-server-openclaw",
+    "/cloud-vds",
+    "/dedicated-private-cloud",
+    "/hitechcloud-auto-scaling",
+    "/hitechcloud-vcloudstack",
+    "/vmware-virtualisation"
+  ],
+  "portal": "https://my.hitechcloud.vn",
+  "docs": "https://developers.hitechcloud.vn/user-api",
+  "base_url": "https://api.hitechcloud.vn/api",
+  "env_prefix": "HITECHCLOUD",
+  "env_url": "HITECHCLOUD_API_URL",
+  "env_key": "HITECHCLOUD_TOKEN",
+  "env_secret": "HITECHCLOUD_SECRET",
+  "auth": {
+    "type": "bearer",
+    "key_hint": "hbuat_... personal access token or JWT"
+  },
+  "idempotency_header": null,
+  "error_format": "{\"error\": [\"<code>\"]}",
+  "user_api_group": true,
+  "catalog": [
+    {
+      "key": "cloud-server-2026",
+      "title": "Cloud Server 2026",
+      "page": "/cloud-server-2026",
+      "categories": [
+        "cloud-server-2026"
+      ]
+    },
+    {
+      "key": "cloud-server-amd-epyc",
+      "title": "Cloud Server AMD EPYC",
+      "page": "/cloud-server-amd-epyc",
+      "categories": [
+        "cloud-sever-amd-epyc"
+      ]
+    },
+    {
+      "key": "cloud-vds",
+      "title": "Cloud VDS",
+      "page": "/cloud-vds",
+      "categories": [
+        "cloud-vds"
+      ]
+    },
+    {
+      "key": "cloud-server-openclaw",
+      "title": "Cloud Server OpenClaw",
+      "page": "/cloud-server-openclaw",
+      "categories": [
+        "cloud-openclaw-"
+      ]
+    },
+    {
+      "key": "cloud-hermes-agent",
+      "title": "Cloud Hermes Agent",
+      "page": "/cloud-hermes-agent",
+      "categories": [
+        "hermes-agent"
+      ]
+    },
+    {
+      "key": "dedicated-private-cloud",
+      "title": "Dedicated Private Cloud",
+      "page": "/dedicated-private-cloud",
+      "categories": [
+        "dedicated-private-cloud",
+        "hi-tech-virtual-private-cloud--vdpc-"
+      ]
+    },
+    {
+      "key": "vmware-virtualisation",
+      "title": "VMware Virtualisation",
+      "page": "/vmware-virtualisation",
+      "categories": [
+        "vmware-virtualisation"
+      ]
+    },
+    {
+      "key": "auto-scaling",
+      "title": "Auto Scaling",
+      "page": "/hitechcloud-auto-scaling",
+      "categories": [
+        "auto-scaling"
+      ]
+    },
+    {
+      "key": "cloud-instances",
+      "title": "Cloud Instances",
+      "page": "/cloud-instances",
+      "categories": [
+        "cloud-virtual-machine",
+        "enterprise-cloud"
+      ]
+    },
+    {
+      "key": "vcloudstack",
+      "title": "vCloudstack",
+      "page": "/hitechcloud-vcloudstack",
+      "categories": [
+        "cloud-virtual-machine"
+      ]
+    },
+    {
+      "key": "smart-x-dedicated",
+      "title": "Smart X-dedicated Server",
+      "page": "/cloud-server-2026",
+      "categories": [
+        "smart-x-dedicated-server"
+      ]
+    }
+  ],
+  "catalog_list_endpoint": {
+    "group": "services",
+    "id": "service",
+    "items_key": "services",
+    "category_field": "category_url"
+  },
+  "endpoints": [
+    {
+      "id": "service",
+      "group": "services",
+      "method": "GET",
+      "path": "/service",
+      "summary_en": "List services",
+      "summary_vi": "List services",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "serviceDetails",
+      "group": "services",
+      "method": "GET",
+      "path": "/service/{id}",
+      "summary_en": "Service details",
+      "summary_vi": "Service details",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "serviceMethods",
+      "group": "services",
+      "method": "GET",
+      "path": "/service/{id}/methods",
+      "summary_en": "List service methods",
+      "summary_vi": "List service methods",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "upgrade",
+      "group": "cloudVirtualMachine",
+      "method": "GET",
+      "path": "/service/{id}/upgrade",
+      "summary_en": "Upgrade Options",
+      "summary_vi": "Upgrade Options",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "upgradeTest",
+      "group": "cloudVirtualMachine",
+      "method": "POST",
+      "path": "/service/{id}/upgrade",
+      "summary_en": "Upgrade Request",
+      "summary_vi": "Upgrade Request",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "serviceCancel",
+      "group": "services",
+      "method": "POST",
+      "path": "/service/{id}/cancel",
+      "summary_en": "Cancel Service",
+      "summary_vi": "Cancel Service",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "immediate",
+          "type": "string",
+          "required": false,
+          "description": "set to <code>false</code> to terminate service at the end of billing date, <code>true</code> - terminate immediately"
+        },
+        {
+          "name": "reason",
+          "type": "string",
+          "required": false,
+          "description": "Reason for this request"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": true
+    },
+    {
+      "id": "serviceGetLabel",
+      "group": "services",
+      "method": "GET",
+      "path": "/service/{id}/label",
+      "summary_en": "Service label",
+      "summary_vi": "Service label",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "serviceSetLabel",
+      "group": "services",
+      "method": "POST",
+      "path": "/service/{id}/label",
+      "summary_en": "Change service label",
+      "summary_vi": "Change service label",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "New label"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "serviceRenew",
+      "group": "services",
+      "method": "POST",
+      "path": "/service/{id}/renew",
+      "summary_en": "Manual Service Renew",
+      "summary_vi": "Manual Service Renew",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": true
+    },
+    {
+      "id": "serviceCycle",
+      "group": "services",
+      "method": "GET",
+      "path": "/service/{id}/cycle",
+      "summary_en": "List Billing Cycle",
+      "summary_vi": "List Billing Cycle",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "serviceCycleSet",
+      "group": "services",
+      "method": "POST",
+      "path": "/service/{id}/cycle",
+      "summary_en": "Change Billing Cycle",
+      "summary_vi": "Change Billing Cycle",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "cycle",
+          "type": "string",
+          "required": false,
+          "description": "New billing cycle"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "vms",
+      "group": "cloudVirtualMachine",
+      "method": "GET",
+      "path": "/service/{id}/vms",
+      "summary_en": "List VMs",
+      "summary_vi": "List VMs",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "vmsCreate",
+      "group": "cloudVirtualMachine",
+      "method": "POST",
+      "path": "/service/{id}/vms",
+      "summary_en": "Create VM",
+      "summary_vi": "Create VM",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "VM label"
+        },
+        {
+          "name": "template",
+          "type": "string",
+          "required": false,
+          "description": "Template ID"
+        },
+        {
+          "name": "memory",
+          "type": "string",
+          "required": false,
+          "description": "Amount of RAM memory in MB"
+        },
+        {
+          "name": "cpu",
+          "type": "string",
+          "required": false,
+          "description": "Amount of CPU cores"
+        },
+        {
+          "name": "disk",
+          "type": "string",
+          "required": false,
+          "description": "Disk Space in GB"
+        },
+        {
+          "name": "bandwidth",
+          "type": "string",
+          "required": false,
+          "description": "Bandwidth in GB"
+        },
+        {
+          "name": "ips",
+          "type": "string",
+          "required": false,
+          "description": "Number of IPs"
+        },
+        {
+          "name": "virtualization",
+          "type": "string",
+          "required": false,
+          "description": "Optional, Type of virtualization"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "vmsGet",
+      "group": "cloudVirtualMachine",
+      "method": "GET",
+      "path": "/service/{id}/vms/{vmid}",
+      "summary_en": "Get VM Details",
+      "summary_vi": "Get VM Details",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "vmsDelete",
+      "group": "cloudVirtualMachine",
+      "method": "DELETE",
+      "path": "/service/{id}/vms/{vmid}",
+      "summary_en": "Destroy VM",
+      "summary_vi": "Destroy VM",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": true
+    },
+    {
+      "id": "vmsEdit",
+      "group": "cloudVirtualMachine",
+      "method": "PUT",
+      "path": "/service/{id}/vms/{vmid}",
+      "summary_en": "Resize VM",
+      "summary_vi": "Resize VM",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "memory",
+          "type": "string",
+          "required": false,
+          "description": "Amount of RAM in MB"
+        },
+        {
+          "name": "cpu",
+          "type": "string",
+          "required": false,
+          "description": "Amount of CPU cores"
+        },
+        {
+          "name": "disk",
+          "type": "string",
+          "required": false,
+          "description": "New disk size in GB"
+        },
+        {
+          "name": "bandwidth",
+          "type": "string",
+          "required": false,
+          "description": "new Bandwidth limit in GB"
+        }
+      ],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "vmsStop",
+      "group": "cloudVirtualMachine",
+      "method": "POST",
+      "path": "/service/{id}/vms/{vmid}/stop",
+      "summary_en": "Stop VM",
+      "summary_vi": "Stop VM",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "vmsStart",
+      "group": "cloudVirtualMachine",
+      "method": "POST",
+      "path": "/service/{id}/vms/{vmid}/start",
+      "summary_en": "Start VM",
+      "summary_vi": "Start VM",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "vmsSuspend",
+      "group": "virtualizorServices",
+      "method": "POST",
+      "path": "/service/{id}/vms/{vmid}/suspend",
+      "summary_en": "Suspend VM",
+      "summary_vi": "Suspend VM",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "vmsUnsuspend",
+      "group": "virtualizorServices",
+      "method": "POST",
+      "path": "/service/{id}/vms/{vmid}/unsuspend",
+      "summary_en": "Unsuspend VM",
+      "summary_vi": "Unsuspend VM",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "vmsReboot",
+      "group": "cloudVirtualMachine",
+      "method": "POST",
+      "path": "/service/{id}/vms/{vmid}/reboot",
+      "summary_en": "Reboot VM",
+      "summary_vi": "Reboot VM",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "vmsResetPwd",
+      "group": "virtualizorServices",
+      "method": "POST",
+      "path": "/service/{id}/vms/{vmid}/resetpwd",
+      "summary_en": "Reset VM password",
+      "summary_vi": "Reset VM password",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": true
+    },
+    {
+      "id": "vmsRebuild",
+      "group": "cloudVirtualMachine",
+      "method": "POST",
+      "path": "/service/{id}/vms/{vmid}/rebuild",
+      "summary_en": "Rebuild VM",
+      "summary_vi": "Rebuild VM",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "template",
+          "type": "string",
+          "required": false,
+          "description": "Template ID"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": true
+    },
+    {
+      "id": "vmsRebuildList",
+      "group": "virtualizorServices",
+      "method": "GET",
+      "path": "/service/{id}/vms/{vmid}/rebuild",
+      "summary_en": "List Rebuild templates",
+      "summary_vi": "List Rebuild templates",
+      "query": [
+        {
+          "name": "template",
+          "type": "string",
+          "required": false,
+          "description": "Template ID"
+        }
+      ],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "vmsResetPwd2",
+      "group": "virtualizorServices",
+      "method": "POST",
+      "path": "/service/{id}/vms/{vmid}/addsshkey",
+      "summary_en": "Change SSHKEY",
+      "summary_vi": "Change SSHKEY",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": true
+    },
+    {
+      "id": "vmsShutdown",
+      "group": "cloudService",
+      "method": "POST",
+      "path": "/service/{id}/vms/{vmid}/shutdown",
+      "summary_en": "Shutdown VM",
+      "summary_vi": "Shutdown VM",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "vmsReset",
+      "group": "cloudService",
+      "method": "POST",
+      "path": "/service/{id}/vms/{vmid}/reset",
+      "summary_en": "Reset VM",
+      "summary_vi": "Reset VM",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": true
+    },
+    {
+      "id": "vmInterfaceListIp",
+      "group": "cloudService",
+      "method": "GET",
+      "path": "/service/{id}/vms/{vmid}/ips",
+      "summary_en": "List IPs",
+      "summary_vi": "List IPs",
+      "query": [
+        {
+          "name": "type",
+          "type": "string",
+          "required": false,
+          "description": "string ipv4 or ipv6"
+        },
+        {
+          "name": "iface",
+          "type": "string",
+          "required": false,
+          "description": "int Interface number [optional]"
+        },
+        {
+          "name": "bridge",
+          "type": "string",
+          "required": false,
+          "description": "string Bridge name [optional, ignored if interface provided]"
+        }
+      ],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "vmInterfaceListIplist",
+      "group": "cloudService",
+      "method": "GET",
+      "path": "/service/{id}/vms/{vmid}/ippool",
+      "summary_en": "List IP Pools",
+      "summary_vi": "List IP Pools",
+      "query": [
+        {
+          "name": "iface",
+          "type": "string",
+          "required": false,
+          "description": "int Interface number [optional]"
+        },
+        {
+          "name": "bridge",
+          "type": "string",
+          "required": false,
+          "description": "string Bridge name [optional, ignored if interface provided]"
+        }
+      ],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "vmInterfaceAllocateIp",
+      "group": "cloudService",
+      "method": "POST",
+      "path": "/service/{id}/vms/{vmid}/ippool/{pool}",
+      "summary_en": "Allocate IPs",
+      "summary_vi": "Allocate IPs",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "type",
+          "type": "string",
+          "required": false,
+          "description": "string ipv4 or ipv6"
+        },
+        {
+          "name": "iface",
+          "type": "string",
+          "required": false,
+          "description": "int Interface number"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "networks",
+      "group": "cloudService",
+      "method": "GET",
+      "path": "/service/{id}/networks",
+      "summary_en": "List available networks",
+      "summary_vi": "List available networks",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "vmInterfaceList",
+      "group": "cloudService",
+      "method": "GET",
+      "path": "/service/{id}/vms/{vmid}/interfaces",
+      "summary_en": "List VM Network Interfaces",
+      "summary_vi": "List VM Network Interfaces",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "vmInterfaceCreate",
+      "group": "cloudService",
+      "method": "POST",
+      "path": "/service/{id}/vms/{vmid}/interfaces",
+      "summary_en": "Add Network Interface",
+      "summary_vi": "Add Network Interface",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "firewall",
+          "type": "string",
+          "required": false,
+          "description": "int Enable or disable firewall (may require specific permissions)"
+        },
+        {
+          "name": "ipv4",
+          "type": "string",
+          "required": false,
+          "description": "int[] List of IP v4 IDs"
+        },
+        {
+          "name": "ipv6",
+          "type": "string",
+          "required": false,
+          "description": "int[] List of IP v6 IDs"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "vmInterfaceDetails",
+      "group": "cloudService",
+      "method": "GET",
+      "path": "/service/{id}/vms/{vmid}/interfaces/{iface}",
+      "summary_en": "Get Network Interfaces",
+      "summary_vi": "Get Network Interfaces",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "vmInterfaceUpdate",
+      "group": "cloudService",
+      "method": "PUT",
+      "path": "/service/{id}/vms/{vmid}/interfaces/{iface}",
+      "summary_en": "Update Network Interface",
+      "summary_vi": "Update Network Interface",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "firewall",
+          "type": "string",
+          "required": false,
+          "description": "int Enable or disable firewall (may require specific permissions)"
+        },
+        {
+          "name": "ipv4",
+          "type": "string",
+          "required": false,
+          "description": "int[] List of IP v4 IDs"
+        },
+        {
+          "name": "ipv6",
+          "type": "string",
+          "required": false,
+          "description": "int[] List of IP v6 IDs"
+        }
+      ],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "vmInterfaceRemove",
+      "group": "cloudService",
+      "method": "DELETE",
+      "path": "/service/{id}/vms/{vmid}/interfaces/{iface}",
+      "summary_en": "Remove Network Interface",
+      "summary_vi": "Remove Network Interface",
+      "query": [
+        {
+          "name": "list",
+          "type": "string",
+          "required": false,
+          "description": "string|int List to allocate new IP from"
+        }
+      ],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "resources",
+      "group": "cloudVirtualMachine",
+      "method": "GET",
+      "path": "/service/{id}/resources",
+      "summary_en": "Resources",
+      "summary_vi": "Resources",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "status",
+      "group": "fibaCloud",
+      "method": "GET",
+      "path": "/service/{id}/fibacloud/status",
+      "summary_en": "Machine Status",
+      "summary_vi": "Machine Status",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "power",
+      "group": "fibaCloud",
+      "method": "POST",
+      "path": "/service/{id}/fibacloud/power",
+      "summary_en": "Power Action",
+      "summary_vi": "Power Action",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "description": "One of: on, off, shutdown, reboot, reset"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "templates",
+      "group": "fibaCloud",
+      "method": "GET",
+      "path": "/service/{id}/fibacloud/templates",
+      "summary_en": "OS Templates",
+      "summary_vi": "OS Templates",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "vmsRescue",
+      "group": "vCloudStackPublicCloud",
+      "method": "POST",
+      "path": "/service/{id}/vms/{vmid}/rescue",
+      "summary_en": "Rescue VM",
+      "summary_vi": "Rescue VM",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "vmsUnrescue",
+      "group": "vCloudStackPublicCloud",
+      "method": "POST",
+      "path": "/service/{id}/vms/{vmid}/unrescue",
+      "summary_en": "Unrescue VM",
+      "summary_vi": "Unrescue VM",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "vmsGet2",
+      "group": "vCloudStackPublicCloud",
+      "method": "GET",
+      "path": "/service/{id}/vms/{vmid}/console",
+      "summary_en": "Console VM",
+      "summary_vi": "Console VM",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "vmsGet3",
+      "group": "vCloudStackPublicCloud",
+      "method": "GET",
+      "path": "/service/{id}/vms/{vmid}/usage",
+      "summary_en": "Get VM usage",
+      "summary_vi": "Get VM usage",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "getCountries",
+      "group": "locationV2",
+      "method": "GET",
+      "path": "/location_v2/countries",
+      "summary_en": "Countries List",
+      "summary_vi": "Countries List",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "getState",
+      "group": "locationV2",
+      "method": "GET",
+      "path": "/location_v2/{code}/state",
+      "summary_en": "Get State",
+      "summary_vi": "Get State",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "getCity",
+      "group": "locationV2",
+      "method": "GET",
+      "path": "/location_v2/state/{id}/city",
+      "summary_en": "Get City",
+      "summary_vi": "Get City",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "getCityByStateName",
+      "group": "locationV2",
+      "method": "GET",
+      "path": "/location_v2/state/city/{name}",
+      "summary_en": "Get City by State Name",
+      "summary_vi": "Get City by State Name",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "vmsUsageCpu",
+      "group": "cloudVirtualMachine",
+      "method": "GET",
+      "path": "/service/{id}/vms/{vmid}/usage/cpu",
+      "summary_en": "VM Cpu Usage graph",
+      "summary_vi": "VM Cpu Usage graph",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "vmsUsageNet",
+      "group": "cloudVirtualMachine",
+      "method": "GET",
+      "path": "/service/{id}/vms/{vmid}/usage/net",
+      "summary_en": "VM Bandwidth Usage graph",
+      "summary_vi": "VM Bandwidth Usage graph",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "vmsUsageDisk",
+      "group": "cloudVirtualMachine",
+      "method": "GET",
+      "path": "/service/{id}/vms/{vmid}/usage/memory",
+      "summary_en": "VM Memory Usage graph",
+      "summary_vi": "VM Memory Usage graph",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "images",
+      "group": "cloudVirtualMachine",
+      "method": "GET",
+      "path": "/service/{id}/vms/{vmid}/images",
+      "summary_en": "List ISO images",
+      "summary_vi": "List ISO images",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "imagesMount",
+      "group": "cloudVirtualMachine",
+      "method": "POST",
+      "path": "/service/{id}/vms/{vmid}/images",
+      "summary_en": "Mount ISO image",
+      "summary_vi": "Mount ISO image",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "image",
+          "type": "string",
+          "required": false,
+          "description": "ISO Image name, leave empty to unmount images"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "templatesRebuild",
+      "group": "cloudVirtualMachine",
+      "method": "GET",
+      "path": "/service/{id}/templates/{vmid}",
+      "summary_en": "List VM rebuild templates",
+      "summary_vi": "List VM rebuild templates",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "bootorder",
+      "group": "cloudVirtualMachine",
+      "method": "POST",
+      "path": "/service/{id}/vms/{vmid}/boot",
+      "summary_en": "Boot Order",
+      "summary_vi": "Boot Order",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "order",
+          "type": "string",
+          "required": false,
+          "description": "Boot order option"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": true
+    },
+    {
+      "id": "pxe",
+      "group": "cloudVirtualMachine",
+      "method": "POST",
+      "path": "/service/{id}/vms/{vmid}/tuntap",
+      "summary_en": "Enable PXE",
+      "summary_vi": "Enable PXE",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "state",
+          "type": "boolean",
+          "required": false,
+          "description": "on/off"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "status2",
+      "group": "openClawManagement",
+      "method": "GET",
+      "path": "/service/{id}/openclawmanagement/status",
+      "summary_en": "Service Status",
+      "summary_vi": "Service Status",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "restart",
+      "group": "openClawManagement",
+      "method": "POST",
+      "path": "/service/{id}/openclawmanagement/restart",
+      "summary_en": "Restart Service",
+      "summary_vi": "Restart Service",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "status3",
+      "group": "hiTechCloudProxmox",
+      "method": "GET",
+      "path": "/service/{id}/htcpve/status",
+      "summary_en": "Machine status",
+      "summary_vi": "Machine status",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "power2",
+      "group": "hiTechCloudProxmox",
+      "method": "POST",
+      "path": "/service/{id}/htcpve/power",
+      "summary_en": "Power action",
+      "summary_vi": "Power action",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "description": "One of: start, stop, shutdown, reboot, reset"
+        },
+        {
+          "name": "vmid",
+          "type": "integer",
+          "required": false,
+          "description": "Target machine for cloud services; omitted for a single VPS"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "vms2",
+      "group": "hiTechCloudProxmox",
+      "method": "GET",
+      "path": "/service/{id}/htcpve/vms",
+      "summary_en": "List machines",
+      "summary_vi": "List machines",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "ips",
+      "group": "hiTechCloudProxmox",
+      "method": "GET",
+      "path": "/service/{id}/htcpve/ips",
+      "summary_en": "List addresses",
+      "summary_vi": "List addresses",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "rdns",
+      "group": "hiTechCloudProxmox",
+      "method": "POST",
+      "path": "/service/{id}/htcpve/rdns",
+      "summary_en": "Set reverse DNS",
+      "summary_vi": "Set reverse DNS",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "ip",
+          "type": "string",
+          "required": true,
+          "description": "The address to change"
+        },
+        {
+          "name": "hostname",
+          "type": "string",
+          "required": false,
+          "description": "Hostname for the PTR record; empty clears it"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "backups",
+      "group": "hiTechCloudProxmox",
+      "method": "GET",
+      "path": "/service/{id}/htcpve/backups",
+      "summary_en": "List backups",
+      "summary_vi": "List backups",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "createbackup",
+      "group": "hiTechCloudProxmox",
+      "method": "POST",
+      "path": "/service/{id}/htcpve/backups",
+      "summary_en": "Create backup",
+      "summary_vi": "Create backup",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "mode",
+          "type": "string",
+          "required": false,
+          "description": "snapshot (default, no downtime), suspend or stop"
+        },
+        {
+          "name": "notes",
+          "type": "string",
+          "required": false,
+          "description": "Note stored with the backup"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "snapshots",
+      "group": "hiTechCloudProxmox",
+      "method": "GET",
+      "path": "/service/{id}/htcpve/snapshots",
+      "summary_en": "List snapshots",
+      "summary_vi": "List snapshots",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "createsnapshot",
+      "group": "hiTechCloudProxmox",
+      "method": "POST",
+      "path": "/service/{id}/htcpve/snapshots",
+      "summary_en": "Create snapshot",
+      "summary_vi": "Create snapshot",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Snapshot name; invalid characters are replaced"
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "description": "Free-text description"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "usage",
+      "group": "hiTechCloudProxmox",
+      "method": "GET",
+      "path": "/service/{id}/htcpve/usage",
+      "summary_en": "Bandwidth usage",
+      "summary_vi": "Bandwidth usage",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "status4",
+      "group": "hiTechCloudVirtualizor",
+      "method": "GET",
+      "path": "/service/{id}/htcvz/status",
+      "summary_en": "Machine Status",
+      "summary_vi": "Machine Status",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "power3",
+      "group": "hiTechCloudVirtualizor",
+      "method": "POST",
+      "path": "/service/{id}/htcvz/power",
+      "summary_en": "Power Action",
+      "summary_vi": "Power Action",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "description": "One of: on, off, reboot"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "bandwidth",
+      "group": "hiTechCloudVirtualizor",
+      "method": "GET",
+      "path": "/service/{id}/htcvz/bandwidth",
+      "summary_en": "Bandwidth Usage",
+      "summary_vi": "Bandwidth Usage",
+      "query": [
+        {
+          "name": "month",
+          "type": "string",
+          "required": false,
+          "description": "Billing month as YYYY-MM; defaults to the current month"
+        }
+      ],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    }
+  ]
+}
