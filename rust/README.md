@@ -4,7 +4,7 @@ Official Rust SDK for HiTechCloud Compute. Async (Tokio + reqwest with rustls); 
 
 ```toml
 [dependencies]
-hitechcloud-compute = { git = "https://github.com/hitechcloudvn/hitechcloud-compute-sdk" }
+hitechcloud-compute = "0.1"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
