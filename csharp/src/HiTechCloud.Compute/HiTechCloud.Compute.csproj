@@ -9,7 +9,7 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <RootNamespace>HiTechCloud.Compute</RootNamespace>
     <PackageId>HiTechCloud.Compute</PackageId>
-    <Version>0.2.0</Version>
+    <Version>0.3.0</Version>
     <Authors>HiTechCloud</Authors>
     <Company>HiTechCloud</Company>
     <Description>Official .NET SDK for HiTechCloud Compute</Description>

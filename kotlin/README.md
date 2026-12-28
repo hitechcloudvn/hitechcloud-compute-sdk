@@ -1,7 +1,7 @@
 # HiTechCloud Compute — Kotlin SDK
 
 Kotlin client for JVM 8+ and Android (minSdk 21+): coroutines (`suspend` functions), `kotlinx.serialization` JSON, OkHttp.
-Coordinates: `vn.hitechcloud:hitechcloud-compute-kotlin:0.2.0`, package `vn.hitechcloud.kotlin.compute`.
+Coordinates: `vn.hitechcloud:hitechcloud-compute-kotlin:0.3.0`, package `vn.hitechcloud.kotlin.compute`.
 
 ## Install
 
@@ -20,11 +20,11 @@ repositories {
 }
 
 dependencies {
-    implementation("vn.hitechcloud:hitechcloud-compute-kotlin:0.2.0")
+    implementation("vn.hitechcloud:hitechcloud-compute-kotlin:0.3.0")
 }
 ```
 
-Maven Central (once publishing is switched on): `implementation("vn.hitechcloud:hitechcloud-compute-kotlin:0.2.0")` with `mavenCentral()` only. Each [GitHub release](https://github.com/hitechcloudvn/hitechcloud-compute-sdk/releases) also carries the jar.
+Maven Central (once publishing is switched on): `implementation("vn.hitechcloud:hitechcloud-compute-kotlin:0.3.0")` with `mavenCentral()` only. Each [GitHub release](https://github.com/hitechcloudvn/hitechcloud-compute-sdk/releases) also carries the jar.
 
 ## Quick start
 
