@@ -15,7 +15,6 @@ Tải về: [PowerPoint](hitechcloud-compute-sdk-vi.pptx) · [PDF](hitechcloud-c
 | Khởi động lại mười máy chủ là mười lần vào cổng quản lý | Một vòng lặp trên servicesByProduct gửi cùng thao tác tới từng dịch vụ |
 | Script chạy thử lần đầu ngay trên máy chủ thật | OTE trả dữ liệu thật khi đọc và mô phỏng mọi thao tác ghi |
 | Nhóm di động và nhóm máy chủ hiểu API mỗi bên một kiểu | Client Kotlin, Swift, Dart theo cùng quy tắc với client phía máy chủ |
-| Xử lý lỗi bằng cách so mã trạng thái từng chỗ | Lỗi có kiểu riêng: xác thực, không tìm thấy, vượt giới hạn và các loại khác |
 
 ## Điều khiển được những gì
 

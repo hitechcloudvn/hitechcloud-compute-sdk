@@ -15,7 +15,6 @@ Download: [PowerPoint](hitechcloud-compute-sdk-en.pptx) · [PDF](hitechcloud-com
 | Restarting ten servers means ten visits to the portal | A loop over servicesByProduct sends the same action to each service |
 | Scripts are tried for the first time on a live server | OTE returns real data for reads and simulates every write |
 | The mobile team and the server team read the API differently | Kotlin, Swift and Dart clients follow the same rules as the server ones |
-| Error handling means comparing status codes by hand | Errors arrive as types: authentication, not found, rate limit and more |
 
 ## What you can control
 
