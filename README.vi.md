@@ -1,22 +1,100 @@
-> [English](README.md) | **Tiếng Việt**
+<p align="center"><img src="docs/presentation/images/banner-vi.png" alt="SDK HiTechCloud Compute: Bật tắt, máy ảo, template và sao lưu của HiTechCloud Compute ngay trong code của bạn"></p>
 
 # SDK HiTechCloud Compute
+
+[English](README.md) · **Tiếng Việt**
+
+Bộ thư viện cho nhóm máy chủ ảo trong User API của HiTechCloud: Cloud Server, Cloud VDS, private cloud và máy chủ chạy AI agent. Dành cho lập trình viên và người vận hành muốn điều khiển máy chủ bằng script. Bạn cần tài khoản my.hitechcloud.vn và token cá nhân; có sandbox OTE để thử trước.
+
+**Showcase**: [tính năng, luồng xử lý, thành phần](docs/presentation/SHOWCASE.vi.md) · **Bài giới thiệu**: [PowerPoint](docs/presentation/hitechcloud-compute-sdk-vi.pptx), [PDF](docs/presentation/hitechcloud-compute-sdk-vi.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-vi.png" alt="Điều khiển được những gì: Thao tác nguồn; Vòng đời máy ảo; Sao lưu và snapshot; Biểu đồ sử dụng; 11 client sinh tự động; Sandbox OTE"></p>
+
+## Cách hoạt động
+
+<p align="center"><img src="docs/presentation/images/flow-vi.png" alt="Tạo token → Chọn OTE → Tìm dịch vụ → Chạy thao tác"></p>
+
+## Thông tin nhanh
 
 [![CI](https://github.com/hitechcloudvn/hitechcloud-compute-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-compute-sdk/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Quản lý Cloud Server, Cloud VDS, private cloud, máy chủ OpenClaw và Hermes Agent của HiTechCloud qua User API: lọc dịch vụ theo sản phẩm, bật/tắt, máy ảo, template, sao lưu, cài lại.
-
-Bộ SDK chính thức cho **HiTechCloud Compute** bằng 11 ngôn ngữ: TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart. Gồm 71 endpoint trong 10 nhóm, sinh từ cùng một manifest nên mọi ngôn ngữ hoạt động giống nhau.
-
-| | |
-|---|---|
+| Mục | Giá trị |
+| --- | --- |
 | URL gốc của API | `https://api.hitechcloud.vn/api` |
-| Xác thực | `Authorization: Bearer hbuat_... personal access token or JWT` |
+| Xác thực | Bearer token: token cá nhân `hbuat_…`, hoặc JWT |
 | Cổng quản lý (tạo khoá, cấu hình) | <https://my.hitechcloud.vn> |
 | Tài liệu | <https://developers.hitechcloud.vn/user-api> |
 | Sản phẩm | [/cloud-hermes-agent](https://hitechcloud.vn/cloud-hermes-agent), [/cloud-instances](https://hitechcloud.vn/cloud-instances), [/cloud-server-2026](https://hitechcloud.vn/cloud-server-2026), [/cloud-server-amd-epyc](https://hitechcloud.vn/cloud-server-amd-epyc), [/cloud-server-openclaw](https://hitechcloud.vn/cloud-server-openclaw), [/cloud-vds](https://hitechcloud.vn/cloud-vds), [/dedicated-private-cloud](https://hitechcloud.vn/dedicated-private-cloud), [/hitechcloud-auto-scaling](https://hitechcloud.vn/hitechcloud-auto-scaling), [/hitechcloud-vcloudstack](https://hitechcloud.vn/hitechcloud-vcloudstack), [/vmware-virtualisation](https://hitechcloud.vn/vmware-virtualisation) |
 | Package Laravel | [hitechcloudvn/hitechcloud-compute-laravel](https://github.com/hitechcloudvn/hitechcloud-compute-laravel) |
+
+## Cài đặt
+
+Gói được build và đính kèm trong từng [GitHub release](https://github.com/hitechcloudvn/hitechcloud-compute-sdk/releases); gói PHP có trên Packagist, crate Rust có trên crates.io, gói Kotlin có trên GitHub Packages, gói Swift dùng thẳng qua tag git; việc đăng lên npm, PyPI, Maven Central, NuGet, RubyGems, pub.dev đã chuẩn bị sẵn và sẽ bật khi có tài khoản/token registry.
+
+| Ngôn ngữ | Cài đặt |
+|---|---|
+| TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-compute-sdk/releases/download/v0.3.0/hitechcloud-compute-0.3.0.tgz` |
+| Python 3.10+ | `pip install "hitechcloud-compute @ git+https://github.com/hitechcloudvn/hitechcloud-compute-sdk@v0.3.0#subdirectory=python"` |
+| Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-compute-sdk/go@v0.3.0` |
+| PHP 8.1+ | `composer require hitechcloud/compute-sdk` ([Packagist](https://packagist.org/packages/hitechcloud/compute-sdk)) |
+| Java 17+ | tải `hitechcloud-compute-0.3.0.jar` trong release (Maven `vn.hitechcloud:hitechcloud-compute:0.3.0` khi đã đăng) |
+| C# / .NET 8 | tải `HiTechCloud.Compute.0.3.0.nupkg` trong release (`dotnet add package HiTechCloud.Compute` khi đã đăng) |
+| Ruby 3.1+ | `gem "hitechcloud-compute", git: "https://github.com/hitechcloudvn/hitechcloud-compute-sdk", tag: "v0.3.0", glob: "ruby/*.gemspec"` |
+| Rust (stable) | `cargo add hitechcloud-compute` ([crates.io](https://crates.io/crates/hitechcloud-compute)) |
+| Kotlin (JVM 8+, Android) | `implementation("vn.hitechcloud:hitechcloud-compute-kotlin:0.3.0")` từ GitHub Packages ([cấu hình](kotlin/README.md#install); Maven Central khi đã đăng) |
+| Swift 5.9+ (iOS 15+, macOS 12+, Linux) | `.package(url: "https://github.com/hitechcloudvn/hitechcloud-compute-sdk.git", from: "0.3.0")`, product `HiTechCloudCompute` |
+| Dart 3.3+ / Flutter | `hitechcloud_compute: {git: {url: https://github.com/hitechcloudvn/hitechcloud-compute-sdk.git, path: dart, ref: v0.3.0}}` (`dart pub add hitechcloud_compute` khi đã lên pub.dev) |
+
+## Bắt đầu nhanh
+
+**TypeScript**
+
+```ts
+import { Compute } from "hitechcloud-compute";
+
+const client = new Compute({ apiKey: process.env.HITECHCLOUD_TOKEN });
+const result = await client.services.service();
+```
+
+**Python**
+
+```python
+from hitechcloud_compute import Compute
+
+client = Compute()  # reads HITECHCLOUD_* from the environment
+result = client.services.service()
+```
+
+**Go**
+
+```go
+client, err := compute.NewClient(compute.Options{}) // reads HITECHCLOUD_*
+result, err := client.Services.Service(ctx)
+```
+
+**Kotlin**
+
+```kotlin
+val client = Compute() // reads HITECHCLOUD_*
+val result = client.services.service() // suspend
+```
+
+**Swift**
+
+```swift
+let client = try Compute() // reads HITECHCLOUD_*
+let result = try await client.services.service()
+```
+
+**Dart / Flutter**
+
+```dart
+final client = Compute(); // reads HITECHCLOUD_*
+final result = await client.services.service();
+```
+
+Mỗi thư mục ngôn ngữ ([`typescript/`](typescript/), [`python/`](python/), [`go/`](go/), [`php/`](php/), [`java/`](java/), [`csharp/`](csharp/), [`ruby/`](ruby/), [`rust/`](rust/), [`kotlin/`](kotlin/), [`swift/`](swift/), [`dart/`](dart/)) có README riêng, một ví dụ và bộ kiểm thử.
 
 ## Cấu hình
 
@@ -24,9 +102,11 @@ Bộ SDK chính thức cho **HiTechCloud Compute** bằng 11 ngôn ngữ: TypeSc
 |---|---|
 | `HITECHCLOUD_API_URL` | URL gốc hoặc tên preset (mặc định `https://api.hitechcloud.vn/api`) |
 | `HITECHCLOUD_ENV` | Preset dùng khi chưa đặt URL gốc: `production` (https://api.hitechcloud.vn/api), `ote` (https://ote.hitechcloud.vn/api) |
-| `HITECHCLOUD_TOKEN` | Khoá API (hbuat_... personal access token or JWT) |
+| `HITECHCLOUD_TOKEN` | Token: token cá nhân `hbuat_…`, hoặc JWT |
 
 Mọi tuỳ chọn đều truyền được vào hàm tạo client. Mỗi yêu cầu hết hạn sau 30 giây. SDK thử lại tối đa 3 lần: `429` với mọi phương thức, `502`/`503`/`504` hoặc lỗi mạng chỉ với yêu cầu idempotent (GET hoặc lời gọi được đánh dấu idempotent); tôn trọng `Retry-After`, nếu không có thì backoff mũ kèm jitter; nếu máy chủ yêu cầu chờ quá 30 giây thì trả lỗi ngay.
+
+> Tạo token cá nhân tại my.hitechcloud.vn (API & MCP). Nếu cần đăng nhập bằng email, mật khẩu và 2FA, có tự làm mới token, hãy dùng [SDK User API](https://github.com/hitechcloudvn/hitechcloud-sdk).
 
 ## Sandbox OTE
 
@@ -48,26 +128,6 @@ Chọn bằng `HITECHCLOUD_ENV=ote` (hoặc `HITECHCLOUD_API_URL=ote`), hoặc t
 | Swift | `Compute(options: ClientOptions(baseURL: "ote"))` |
 | Dart | `Compute(ClientOptions(baseUrl: 'ote'))` |
 
-## Cài đặt
-
-Gói được build và đính kèm trong từng [GitHub release](https://github.com/hitechcloudvn/hitechcloud-compute-sdk/releases); gói PHP có trên Packagist, crate Rust có trên crates.io, gói Kotlin có trên GitHub Packages, gói Swift dùng thẳng qua tag git; việc đăng lên npm, PyPI, Maven Central, NuGet, RubyGems, pub.dev đã chuẩn bị sẵn và sẽ bật khi có tài khoản/token registry.
-
-| Ngôn ngữ | Cài đặt |
-|---|---|
-| TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-compute-sdk/releases/download/v0.3.0/hitechcloud-compute-0.3.0.tgz` |
-| Python 3.10+ | `pip install "hitechcloud-compute @ git+https://github.com/hitechcloudvn/hitechcloud-compute-sdk@v0.3.0#subdirectory=python"` |
-| Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-compute-sdk/go@v0.3.0` |
-| PHP 8.1+ | `composer require hitechcloud/compute-sdk` ([Packagist](https://packagist.org/packages/hitechcloud/compute-sdk)) |
-| Java 17+ | tải `hitechcloud-compute-0.3.0.jar` trong release (Maven `vn.hitechcloud:hitechcloud-compute:0.3.0` khi đã đăng) |
-| C# / .NET 8 | tải `HiTechCloud.Compute.0.3.0.nupkg` trong release (`dotnet add package HiTechCloud.Compute` khi đã đăng) |
-| Ruby 3.1+ | `gem "hitechcloud-compute", git: "https://github.com/hitechcloudvn/hitechcloud-compute-sdk", tag: "v0.3.0", glob: "ruby/*.gemspec"` |
-| Rust (stable) | `cargo add hitechcloud-compute` ([crates.io](https://crates.io/crates/hitechcloud-compute)) |
-| Kotlin (JVM 8+, Android) | `implementation("vn.hitechcloud:hitechcloud-compute-kotlin:0.3.0")` từ GitHub Packages ([cấu hình](kotlin/README.md#install); Maven Central khi đã đăng) |
-| Swift 5.9+ (iOS 15+, macOS 12+, Linux) | `.package(url: "https://github.com/hitechcloudvn/hitechcloud-compute-sdk.git", from: "0.3.0")`, product `HiTechCloudCompute` |
-| Dart 3.3+ / Flutter | `hitechcloud_compute: {git: {url: https://github.com/hitechcloudvn/hitechcloud-compute-sdk.git, path: dart, ref: v0.3.0}}` (`dart pub add hitechcloud_compute` khi đã lên pub.dev) |
-
-Ví dụ nhanh cho từng ngôn ngữ có trong [README.md](README.md#quick-start) và thư mục `examples/` của mỗi ngôn ngữ.
-
 ## Sản phẩm
 
 Lọc dịch vụ theo sản phẩm bằng `servicesByProduct(key)` (TypeScript), `services_by_product(key)` (Python), `ServicesByProduct(ctx, key)` (Go) hoặc `servicesByProduct(key)` (Kotlin, Swift, Dart); hàm gọi `GET /service` và giữ các dịch vụ có `category_url` thuộc sản phẩm.
@@ -88,85 +148,26 @@ Lọc dịch vụ theo sản phẩm bằng `servicesByProduct(key)` (TypeScript)
 
 ## Danh sách endpoint
 
-| Nhóm | Phương thức | Đường dẫn | Mô tả |
-|---|---|---|---|
-| `services` | GET | `/service` | List services |
-| `services` | GET | `/service/{id}` | Service details |
-| `services` | GET | `/service/{id}/methods` | List service methods |
-| `services` | POST | `/service/{id}/cancel` | Cancel Service **(tác động thật, có thể tính phí hoặc không hoàn tác)** |
-| `services` | GET | `/service/{id}/label` | Service label |
-| `services` | POST | `/service/{id}/label` | Change service label |
-| `services` | POST | `/service/{id}/renew` | Manual Service Renew **(tác động thật, có thể tính phí hoặc không hoàn tác)** |
-| `services` | GET | `/service/{id}/cycle` | List Billing Cycle |
-| `services` | POST | `/service/{id}/cycle` | Change Billing Cycle |
-| `cloudVirtualMachine` | GET | `/service/{id}/upgrade` | Upgrade Options |
-| `cloudVirtualMachine` | POST | `/service/{id}/upgrade` | Upgrade Request |
-| `cloudVirtualMachine` | GET | `/service/{id}/vms` | List VMs |
-| `cloudVirtualMachine` | POST | `/service/{id}/vms` | Create VM |
-| `cloudVirtualMachine` | GET | `/service/{id}/vms/{vmid}` | Get VM Details |
-| `cloudVirtualMachine` | DELETE | `/service/{id}/vms/{vmid}` | Destroy VM **(tác động thật, có thể tính phí hoặc không hoàn tác)** |
-| `cloudVirtualMachine` | PUT | `/service/{id}/vms/{vmid}` | Resize VM |
-| `cloudVirtualMachine` | POST | `/service/{id}/vms/{vmid}/stop` | Stop VM |
-| `cloudVirtualMachine` | POST | `/service/{id}/vms/{vmid}/start` | Start VM |
-| `cloudVirtualMachine` | POST | `/service/{id}/vms/{vmid}/reboot` | Reboot VM |
-| `cloudVirtualMachine` | POST | `/service/{id}/vms/{vmid}/rebuild` | Rebuild VM **(tác động thật, có thể tính phí hoặc không hoàn tác)** |
-| `cloudVirtualMachine` | GET | `/service/{id}/resources` | Resources |
-| `cloudVirtualMachine` | GET | `/service/{id}/vms/{vmid}/usage/cpu` | VM Cpu Usage graph |
-| `cloudVirtualMachine` | GET | `/service/{id}/vms/{vmid}/usage/net` | VM Bandwidth Usage graph |
-| `cloudVirtualMachine` | GET | `/service/{id}/vms/{vmid}/usage/memory` | VM Memory Usage graph |
-| `cloudVirtualMachine` | GET | `/service/{id}/vms/{vmid}/images` | List ISO images |
-| `cloudVirtualMachine` | POST | `/service/{id}/vms/{vmid}/images` | Mount ISO image |
-| `cloudVirtualMachine` | GET | `/service/{id}/templates/{vmid}` | List VM rebuild templates |
-| `cloudVirtualMachine` | POST | `/service/{id}/vms/{vmid}/boot` | Boot Order **(tác động thật, có thể tính phí hoặc không hoàn tác)** |
-| `cloudVirtualMachine` | POST | `/service/{id}/vms/{vmid}/tuntap` | Enable PXE |
-| `virtualizorServices` | POST | `/service/{id}/vms/{vmid}/suspend` | Suspend VM |
-| `virtualizorServices` | POST | `/service/{id}/vms/{vmid}/unsuspend` | Unsuspend VM |
-| `virtualizorServices` | POST | `/service/{id}/vms/{vmid}/resetpwd` | Reset VM password **(tác động thật, có thể tính phí hoặc không hoàn tác)** |
-| `virtualizorServices` | GET | `/service/{id}/vms/{vmid}/rebuild` | List Rebuild templates |
-| `virtualizorServices` | POST | `/service/{id}/vms/{vmid}/addsshkey` | Change SSHKEY **(tác động thật, có thể tính phí hoặc không hoàn tác)** |
-| `cloudService` | POST | `/service/{id}/vms/{vmid}/shutdown` | Shutdown VM |
-| `cloudService` | POST | `/service/{id}/vms/{vmid}/reset` | Reset VM **(tác động thật, có thể tính phí hoặc không hoàn tác)** |
-| `cloudService` | GET | `/service/{id}/vms/{vmid}/ips` | List IPs |
-| `cloudService` | GET | `/service/{id}/vms/{vmid}/ippool` | List IP Pools |
-| `cloudService` | POST | `/service/{id}/vms/{vmid}/ippool/{pool}` | Allocate IPs |
-| `cloudService` | GET | `/service/{id}/networks` | List available networks |
-| `cloudService` | GET | `/service/{id}/vms/{vmid}/interfaces` | List VM Network Interfaces |
-| `cloudService` | POST | `/service/{id}/vms/{vmid}/interfaces` | Add Network Interface |
-| `cloudService` | GET | `/service/{id}/vms/{vmid}/interfaces/{iface}` | Get Network Interfaces |
-| `cloudService` | PUT | `/service/{id}/vms/{vmid}/interfaces/{iface}` | Update Network Interface |
-| `cloudService` | DELETE | `/service/{id}/vms/{vmid}/interfaces/{iface}` | Remove Network Interface |
-| `fibaCloud` | GET | `/service/{id}/fibacloud/status` | Machine Status |
-| `fibaCloud` | POST | `/service/{id}/fibacloud/power` | Power Action |
-| `fibaCloud` | GET | `/service/{id}/fibacloud/templates` | OS Templates |
-| `vCloudStackPublicCloud` | POST | `/service/{id}/vms/{vmid}/rescue` | Rescue VM |
-| `vCloudStackPublicCloud` | POST | `/service/{id}/vms/{vmid}/unrescue` | Unrescue VM |
-| `vCloudStackPublicCloud` | GET | `/service/{id}/vms/{vmid}/console` | Console VM |
-| `vCloudStackPublicCloud` | GET | `/service/{id}/vms/{vmid}/usage` | Get VM usage |
-| `locationV2` | GET | `/location_v2/countries` | Countries List |
-| `locationV2` | GET | `/location_v2/{code}/state` | Get State |
-| `locationV2` | GET | `/location_v2/state/{id}/city` | Get City |
-| `locationV2` | GET | `/location_v2/state/city/{name}` | Get City by State Name |
-| `openClawManagement` | GET | `/service/{id}/openclawmanagement/status` | Service Status |
-| `openClawManagement` | POST | `/service/{id}/openclawmanagement/restart` | Restart Service |
-| `hiTechCloudProxmox` | GET | `/service/{id}/htcpve/status` | Machine status |
-| `hiTechCloudProxmox` | POST | `/service/{id}/htcpve/power` | Power action |
-| `hiTechCloudProxmox` | GET | `/service/{id}/htcpve/vms` | List machines |
-| `hiTechCloudProxmox` | GET | `/service/{id}/htcpve/ips` | List addresses |
-| `hiTechCloudProxmox` | POST | `/service/{id}/htcpve/rdns` | Set reverse DNS |
-| `hiTechCloudProxmox` | GET | `/service/{id}/htcpve/backups` | List backups |
-| `hiTechCloudProxmox` | POST | `/service/{id}/htcpve/backups` | Create backup |
-| `hiTechCloudProxmox` | GET | `/service/{id}/htcpve/snapshots` | List snapshots |
-| `hiTechCloudProxmox` | POST | `/service/{id}/htcpve/snapshots` | Create snapshot |
-| `hiTechCloudProxmox` | GET | `/service/{id}/htcpve/usage` | Bandwidth usage |
-| `hiTechCloudVirtualizor` | GET | `/service/{id}/htcvz/status` | Machine Status |
-| `hiTechCloudVirtualizor` | POST | `/service/{id}/htcvz/power` | Power Action |
-| `hiTechCloudVirtualizor` | GET | `/service/{id}/htcvz/bandwidth` | Bandwidth Usage |
+API theo từng nền tảng chạy dịch vụ. Hãy gọi `GET /service/{id}/methods` trước để biết một dịch vụ hỗ trợ thao tác nào.
 
-Gọi các đường dẫn khác bằng phương thức `request` chung của client.
+| Nhóm | Số endpoint | Ví dụ |
+| --- | --- | --- |
+| `services` | 9 | Liệt kê dịch vụ; Chi tiết dịch vụ; Liệt kê thao tác mà dịch vụ hỗ trợ; Huỷ dịch vụ |
+| `cloudVirtualMachine` | 20 | Tuỳ chọn nâng cấp; Yêu cầu nâng cấp; Liệt kê máy ảo; Tạo máy ảo |
+| `virtualizorServices` | 5 | Tạm ngưng máy ảo; Mở lại máy ảo; Đặt lại mật khẩu máy ảo; Liệt kê template cài lại |
+| `cloudService` | 11 | Tắt máy ảo; Reset máy ảo; Liệt kê IP; Liệt kê dải IP |
+| `fibaCloud` | 3 | Trạng thái máy; Thao tác nguồn; Template hệ điều hành |
+| `vCloudStackPublicCloud` | 4 | Bật chế độ cứu hộ; Thoát chế độ cứu hộ; Console máy ảo; Mức sử dụng của máy ảo |
+| `locationV2` | 4 | Danh sách quốc gia; Danh sách tỉnh/bang; Danh sách thành phố; Thành phố theo tên tỉnh/bang |
+| `openClawManagement` | 2 | Trạng thái dịch vụ; Khởi động lại dịch vụ |
+| `hiTechCloudProxmox` | 10 | Trạng thái máy; Thao tác nguồn; Liệt kê máy; Liệt kê địa chỉ |
+| `hiTechCloudVirtualizor` | 3 | Trạng thái máy; Thao tác nguồn; Băng thông đã dùng |
+
+Danh sách 71 endpoint kèm đường dẫn và ghi chú thao tác có tác động thật: [docs/REFERENCE.vi.md](docs/REFERENCE.vi.md#danh-sách-endpoint). Gọi các đường dẫn khác bằng phương thức `request` chung của client.
 
 ## Lỗi
 
-Lỗi HTTP được ném thành lỗi có kiểu, mang `status`, mã lỗi `code` trong thân phản hồi, `message`, `body` và header: xác thực (401), không đủ quyền (403), không tìm thấy (404), xung đột (409), dữ liệu không hợp lệ (400/422), vượt giới hạn (429, kèm `retryAfter`), lỗi máy chủ (5xx). Lỗi mạng và hết thời gian chờ là lỗi mạng.
+Lỗi HTTP được ném thành lỗi có kiểu, mang `status`, mã lỗi `code` trong thân phản hồi, `message`, `body` và header: xác thực (401), không đủ quyền (403), không tìm thấy (404), xung đột (409), dữ liệu không hợp lệ (400/422), vượt giới hạn (429, kèm `retryAfter`), lỗi máy chủ (5xx). Lỗi mạng và hết thời gian chờ là lỗi mạng. Dịch vụ trả lỗi ở dạng `{"error": ["<code>"]}`.
 
 ## Phát triển
 
@@ -179,3 +180,7 @@ SDK được sinh bởi `hitechcloud-sdk-generator` từ [`sdk-manifest.json`](s
 ## Giấy phép
 
 [MIT](LICENSE)
+
+## Tài liệu dự án
+
+[Giấy phép](LICENSE) · [Chính sách bảo mật](SECURITY.md) · [Đóng góp](CONTRIBUTING.md) · [Quy tắc ứng xử](CODE_OF_CONDUCT.md) · [Hỗ trợ](SUPPORT.md) · [Nhật ký thay đổi](CHANGELOG.md)
